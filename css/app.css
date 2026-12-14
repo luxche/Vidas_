@@ -1,0 +1,221 @@
+/* vidas_ — estilos del diseño final (SIGNAL_ Design System)
+   Tipografías: Silkscreen (títulos / logo), Inter (subtítulos), JetBrains Mono (texto), Space Mono (navegación, botones, etiquetas) */
+:root{
+  --paper:#f4f2ee; --ink:#0a0a0a; --mut:#7a7a78; --line:#d6d6d0; --panel:#ebe9e2; --red:#e0553c;
+  --pad:64px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 14px/1.5 "JetBrains Mono",ui-monospace,monospace;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,canvas{display:block}
+
+/* ---------- navegación ---------- */
+.nav{position:relative;z-index:6;height:57px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:var(--paper);border-bottom:1px solid var(--ink)}
+.logo{font:400 28px/1 "Silkscreen",monospace;letter-spacing:-.1em;text-decoration:none;color:var(--ink)}
+.nav nav{display:flex;gap:32px}
+.nav nav a{font:400 11px "Space Mono",monospace;letter-spacing:.04em;text-decoration:none;color:var(--ink)}
+.nav nav a:hover,.nav nav a.on{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:37px;padding:0 24px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:700 13px "Space Mono",monospace;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{opacity:.85}
+.btn:not(.solid):hover{background:var(--ink);color:var(--paper)}
+.btn.ghost{border-color:transparent}
+.btn.ghost:hover{background:transparent;color:var(--ink);text-decoration:underline}
+.btn[disabled]{opacity:.35;pointer-events:none}
+
+/* ---------- cabecera de página ---------- */
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;padding:64px var(--pad) 48px}
+.head h1{margin:0;font:400 56px/1 "Silkscreen",monospace;letter-spacing:-.1em;text-transform:uppercase}
+.progress{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.progress .lbl{font:400 11px "Space Mono",monospace;letter-spacing:.04em;color:var(--mut)}
+.progress .pxs{display:flex;gap:4px}
+.progress .pxs i{width:12px;height:12px;border:1px solid var(--ink);background:transparent}
+.progress .pxs i.on{background:var(--ink)}
+.progress .pct{font:500 9px "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+
+/* ---------- campos ---------- */
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field label{font:400 10px/1 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.dd{position:relative;height:50px;border:1px solid var(--ink);background:transparent}
+.dd:before{content:">";position:absolute;left:17px;top:50%;transform:translateY(-50%);font:400 12px "JetBrains Mono",monospace;pointer-events:none}
+.dd:after{content:"";position:absolute;right:16px;top:50%;width:11px;height:11px;margin-top:-8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);pointer-events:none}
+.dd select{appearance:none;-webkit-appearance:none;width:100%;height:100%;border:0;background:transparent;padding:0 42px 0 37px;font:400 14px "JetBrains Mono",monospace;color:var(--ink);cursor:pointer;outline:none}
+.dd select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.dd select.empty{color:#9a9a96}
+
+/* ---------- recuento ---------- */
+.recuento{display:flex;flex-direction:column;padding:12px 16px}
+.rrow{display:flex;align-items:baseline;gap:8px;padding:8px;border-bottom:1px solid #cfcfc9;font:400 18px/24px "Inter",sans-serif;text-transform:uppercase}
+.rrow i{flex:1;border-bottom:1px dotted #9a9a96;transform:translateY(-5px)}
+.rrow b{font:400 11px "JetBrains Mono",monospace}
+
+/* ---------- panel con el mapa ---------- */
+.panel{border:1px solid var(--ink)}
+.panel .pbar{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:var(--ink);color:var(--paper)}
+.panel .pbar b{font:400 22px "Silkscreen",monospace;letter-spacing:.02em}
+.panel .pbar span{font:400 9px "JetBrains Mono",monospace;letter-spacing:.06em}
+.panel .media{background:var(--panel);display:flex;justify-content:center;align-items:center;padding:24px;min-height:300px}
+.map{display:block;max-width:100%;height:auto;cursor:crosshair}
+.hint{font:400 12px "JetBrains Mono",monospace;color:var(--mut)}
+
+/* ---------- panel de información al pasar el ratón ---------- */
+#tip{position:fixed;z-index:50;width:394px;max-width:calc(100vw - 24px);pointer-events:none;background:var(--paper);border:1px solid var(--line);padding:0 0 4px;opacity:0;transition:opacity .12s}
+#tip.on{opacity:1}
+#tip .th{display:flex;justify-content:space-between;padding:8px 12px;font:400 9px "JetBrains Mono",monospace;letter-spacing:.06em;color:rgba(10,10,10,.6);text-transform:uppercase}
+#tip .tb{padding:4px 12px 12px;display:flex;flex-direction:column;gap:10px}
+#tip .tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 12px;border:1px solid var(--ink);border-radius:999px;font:400 10px "Space Mono",monospace;letter-spacing:.02em;text-transform:uppercase;background:transparent}
+.tag.solid{background:var(--ink);color:var(--paper)}
+#tip h3{margin:0;font:500 24px/1.2 "Inter",sans-serif}
+#tip p{margin:0;font:400 11px/1.5 "JetBrains Mono",monospace;color:var(--mut)}
+
+/* ---------- pie ---------- */
+.foot{padding:48px var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.foot .big{font:400 56px/1 "Silkscreen",monospace;letter-spacing:-.1em}
+.foot small{font:500 9px "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;height:26px;padding:0 12px;border:1px solid var(--ink);border-radius:999px;font:400 12px "JetBrains Mono",monospace;background:transparent;color:var(--ink);white-space:nowrap}
+.pill.solid{background:var(--ink);color:var(--paper)}
+.pill.gray{background:#6b6b66;border-color:#6b6b66;color:#fff}
+.pill.muted{background:#eae8e1;border-color:#eae8e1;color:#9a9a96}
+
+/* ---------- animación de entrada (intro.js) ---------- */
+#splash{position:fixed;inset:0;z-index:9999;display:none;cursor:pointer}
+#splash-canvas{display:block;width:100%;height:100%}
+html.intro #splash{display:block}
+html.intro body{overflow:hidden}
+html.intro .nav,html.intro main,html.intro .hero{opacity:0}
+html.ready .nav,html.ready main,html.ready .hero{animation:in .15s ease-out both}
+@keyframes in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){html.ready .nav,html.ready main,html.ready .hero{animation:none}}
+
+/* ---------- Home ---------- */
+body.home .nav{border-bottom:1px solid var(--ink)}
+.hero{position:relative;height:calc(100vh - 57px);min-height:560px;overflow:hidden}
+.hero canvas#bg{position:absolute;inset:0;width:100%;height:100%}
+.hero .copy{position:absolute;left:0;right:0;top:50%;transform:translateY(-62%);text-align:center;padding:0 24px}
+.hero h1{margin:0;font:400 56px/1.05 "Silkscreen",monospace;letter-spacing:-.1em;text-transform:uppercase}
+.hero .btn{margin-top:36px}
+@media(max-width:800px){.hero h1{font-size:34px}}
+
+/* ---------- Test (formulario) ---------- */
+.formpage{padding:24px var(--pad) 64px}
+.fsec{margin-bottom:48px}
+.fsec h2{margin:0 0 24px;padding-bottom:12px;border-bottom:1px solid var(--ink);font:500 28px/34px "Inter",sans-serif}
+.fgrid{display:grid;grid-template-columns:repeat(4,320px);gap:24px}
+.actions{display:flex;gap:16px;align-items:center}
+.warn{font:400 11px "JetBrains Mono",monospace;color:var(--red);margin-left:12px}
+
+/* ---------- Test en vivo ---------- */
+.live{display:grid;grid-template-columns:320px minmax(0,1fr);gap:64px;padding:24px var(--pad) 64px;align-items:start}
+.live .col{display:flex;flex-direction:column;gap:12px}
+.live .recuento{padding:24px 0 0}
+.live .right{display:flex;flex-direction:column;align-items:flex-end;gap:16px;min-width:0}
+.live .right .panel{width:100%}
+
+/* ---------- Resultado ---------- */
+.result{display:grid;grid-template-columns:minmax(0,1fr) 324px;gap:64px;padding:24px var(--pad) 64px;align-items:start}
+.result .mapwrap{display:flex;justify-content:center}
+.result .lect{display:flex;flex-direction:column;gap:24px}
+.result .lect .recuento{padding:12px 0}
+.result .acts{display:flex;gap:12px;flex-wrap:wrap}
+.empty-msg{padding:120px 24px;text-align:center}
+
+/* ---------- Otras vidas ---------- */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 32px;padding:24px var(--pad)}
+.gal article .gm{display:flex;justify-content:center;padding:12px 0}
+.gal h3{margin:8px 0 4px;font:500 22px/1.2 "Inter",sans-serif}
+.gal p{margin:0;font:400 11px "JetBrains Mono",monospace;color:var(--mut)}
+.gal .ct{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font:400 11px "JetBrains Mono",monospace}
+.gal .ct span{display:inline-flex;gap:6px;align-items:center}
+.gal .ct i{width:11px;height:11px;border:1px solid var(--ink);display:block}
+.bar{display:flex;justify-content:space-between;align-items:center;height:40px;padding:0 16px;background:var(--ink);color:var(--paper);margin:0 38px}
+.bar b{font:400 24px "Silkscreen",monospace;letter-spacing:.02em}
+.bar span{font:400 9px "JetBrains Mono",monospace;letter-spacing:.06em}
+.cmpctl{display:flex;gap:24px;flex-wrap:wrap;padding:24px var(--pad)}
+.cmpctl .field{width:220px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:0 var(--pad) 32px}
+.cmp article .hd{font:400 11px "Space Mono",monospace;letter-spacing:.04em;margin-bottom:8px}
+.cmp .gm{display:flex;justify-content:center}
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:24px var(--pad)}
+.sw{display:flex;gap:12px;align-items:flex-start;font:400 11px "JetBrains Mono",monospace}
+.sw canvas{width:60px;height:60px;image-rendering:pixelated;flex:none;border:1px solid var(--ink)}
+.sw b{display:block;font:500 13px "Inter",sans-serif;margin-bottom:2px}
+.sw span{color:var(--mut)}
+
+/* ---------- El trabajo ---------- */
+.work{padding:0 38px}
+.work .whead{padding:40px 0 38px;position:relative}
+.work .eyebrow{font:400 11px "Space Mono",monospace;letter-spacing:.04em;color:var(--mut);margin:0 0 16px}
+.work h1{margin:0 0 16px;font:400 56px/1 "Silkscreen",monospace;letter-spacing:-.1em}
+.work .sub{margin:0;max-width:660px;font:400 28px/1.2 "Inter",sans-serif}
+.work .tagr{position:absolute;right:0;bottom:36px}
+.wbar{display:flex;justify-content:space-between;align-items:center;height:40px;padding:0 16px;background:var(--ink);color:var(--paper)}
+.wbar b{font:400 24px "Silkscreen",monospace;letter-spacing:.04em}
+.wbar span{font:400 9px "JetBrains Mono",monospace;letter-spacing:.06em}
+.essay{display:grid;grid-template-columns:424px minmax(0,1fr);gap:0;padding:40px 0 78px}
+.essay .no{display:flex;flex-direction:column}
+.essay .no .n{font:400 11px "Space Mono",monospace}
+.essay .no .q{font:400 11px "Space Mono",monospace;margin-top:7px}
+.essay .no .d{font:400 9px "JetBrains Mono",monospace;margin-top:6px;letter-spacing:.02em}
+.essay h2{margin:20px 0 0;font:500 28px/1.2 "Inter",sans-serif}
+.essay .tx{max-width:962px}
+.essay .tx p{margin:0 0 16px;font:400 14px/1.5 "JetBrains Mono",monospace;color:#5f5f5c}
+.wintro{padding:36px 0 24px;font:400 14px/1.5 "JetBrains Mono",monospace;color:#5f5f5c;max-width:880px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:0 0 64px}
+.tcard{border:1px solid var(--ink);display:flex;flex-direction:column;background:var(--paper)}
+.tcard .tb{display:flex;justify-content:space-between;align-items:center;height:30px;padding:0 14px;background:var(--ink);color:var(--paper);font:400 11px "Space Mono",monospace;letter-spacing:.04em}
+.tcard .tb span:last-child{font:400 9px "JetBrains Mono",monospace}
+.tcard .tm{height:285px;margin:14px;background:var(--panel) center/168px 168px;image-rendering:pixelated}
+.tcard h3{margin:14px 18px 8px;font:500 28px/1.2 "Inter",sans-serif}
+.tcard p{margin:0 18px 18px;font:400 12px/1.5 "JetBrains Mono",monospace;color:#7a7a78}
+.tcard .tf{margin-top:auto;display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding:10px 18px;font:400 9px "JetBrains Mono",monospace;letter-spacing:.04em}
+.steps{margin:18px 0 0;max-width:962px;border-top:1px solid var(--ink)}
+.steps .s{display:flex;align-items:baseline;gap:12px;padding:16px 8px 14px;border-bottom:1px solid #cfcfc9;font:400 18px "Inter",sans-serif;text-transform:uppercase}
+.steps .s i{flex:1;border-bottom:1px dotted #9a9a96;transform:translateY(-5px)}
+.steps .s b{font:400 12px "JetBrains Mono",monospace}
+.alert{border:1px solid var(--red);padding:12px 16px 16px;background:#ecebe5;max-width:962px;margin-top:8px}
+.alert .l{font:400 11px "Space Mono",monospace;color:var(--red);margin-bottom:8px}
+.alert p{margin:0;font:400 18px/1.4 "Inter",sans-serif;color:var(--ink)}
+.refs{display:flex;flex-wrap:wrap;gap:8px;padding:48px 0 16px}
+.refnote{font:400 12px "JetBrains Mono",monospace;color:var(--mut);padding:0 0 32px;margin:0}
+.wcta{display:flex;gap:16px;align-items:center;padding:0 0 100px}
+.wfoot{padding:0 0 0}
+.wfoot .pills{padding:0 0 48px}
+.wfoot .row2{display:flex;justify-content:space-between;align-items:flex-end;padding:0 0 48px}
+.wfoot .big{font:400 56px/1 "Silkscreen",monospace;letter-spacing:-.1em}
+.wfoot small{font:500 9px "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+
+/* el panel del test en vivo empieza vacío hasta elegir el país */
+.panel .media.vacio{min-height:420px;font:400 12px "JetBrains Mono",monospace;color:var(--mut)}
+.panel .media.vacio:after{content:"Elige un país para empezar"}
+
+/* ---------- adaptación a pantallas estrechas ---------- */
+@media(max-width:1300px){.fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.result{grid-template-columns:1fr}.live{grid-template-columns:260px minmax(0,1fr);gap:32px}}
+@media(max-width:900px){
+  :root{--pad:24px}
+  .head h1,.work h1,.foot .big,.wfoot .big{font-size:36px}
+  .head{flex-direction:column}.progress{align-items:flex-start}
+  .fgrid{grid-template-columns:1fr}.live{grid-template-columns:1fr}
+  .essay{grid-template-columns:1fr;gap:12px;padding-bottom:48px}.tri,.gal,.cmp,.legend{grid-template-columns:1fr}
+  .work{padding:0 20px}.work .tagr{position:static;margin-top:16px}
+  .nav nav{gap:16px}
+}
+
+/* evita el desborde horizontal en móvil */
+.work{overflow-x:clip}
+.essay .no h2{overflow-wrap:anywhere}
+
+/* semilla de la disposición */
+.seed{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.seed .field{width:200px}
+.seed input{height:37px;border:1px solid var(--ink);background:transparent;padding:0 12px;font:400 14px "JetBrains Mono",monospace;color:var(--ink);width:100%}
+.seed input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* resultado sin cabecera: el mapa empieza justo debajo del menú */
+.result{padding-top:48px}
+
+.falta{font:400 clamp(28px,4vw,56px) "Silkscreen",monospace;letter-spacing:.02em;padding:8vh var(--pad) 40vh;margin:0}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" class="ready">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tu mapa — vidas_</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Space+Mono:wght@400;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="index.html">VIDAS_</a>
+    <nav><a href="el-trabajo.html">(proyecto)</a><a href="otras-vidas.html">(otras vidas)</a></nav>
+  </header>
+  <main>
+    <div class="result" id="res">
+      <div class="mapwrap"><canvas id="map" class="map"></canvas></div>
+      <aside class="lect">
+        <div class="recuento" id="rec"></div>
+        <div class="acts"><button class="btn solid" id="down" type="button">Descargar</button><a class="btn" href="test.html">Repetir test</a></div>
+        <div class="seed"><div class="field"><label for="seed">Semilla de la disposición</label><input id="seed" type="number" min="1" max="999999" step="1"></div><button class="btn" id="rand" type="button">Otra disposición</button></div>
+        <p class="hint">Pasa el ratón por el mapa para ver cada vida. Datos en borrador, sin verificar.</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="foot"><div class="big">VIDAS_</div><small>Territorio · Proyectos experimentales — 2026</small></footer>
+  <script src="js/reticula.js"></script>
+  <script src="js/mapa.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/resultado.js"></script>
+</body>
+</html>

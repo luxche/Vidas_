@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" class="ready">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Otras vidas — vidas_</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Space+Mono:wght@400;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="index.html">VIDAS_</a>
+    <nav><a href="el-trabajo.html">(proyecto)</a><a class="on" href="otras-vidas.html">(otras vidas)</a></nav>
+  </header>
+  <main>
+    <div class="head"><h1>Otras vidas_</h1><span class="pill solid">Ejemplos · datos en borrador</span></div>
+    <div class="gal" id="gal"></div>
+
+    <div class="head" style="padding-top:24px;padding-bottom:0"><h1 style="font-size:36px">La misma persona_</h1></div>
+    <div class="cmpctl" id="cmpctl"></div>
+    <div class="cmp" id="cmp"></div>
+
+    <div class="head" style="padding-top:24px;padding-bottom:0"><h1 style="font-size:36px">En tiempo real_</h1><div class="progress" id="tprog"></div></div>
+    <div class="live" id="tlive">
+      <div class="col" id="tcol"></div>
+      <div class="right">
+        <div class="panel"><div class="pbar"><b>TU MAPA</b><span id="tcnt">0 / 10</span></div><div class="media"><canvas id="tmap" class="map"></canvas></div></div>
+        <div class="seed"><div class="field"><label for="tseed">Semilla de la disposición</label><input id="tseed" type="number" min="1" max="999999" step="1"></div><button class="btn" id="trand" type="button">Otra disposición</button><button class="btn solid" id="tdown" type="button">Descargar</button></div>
+      </div>
+    </div>
+
+    <div class="head" style="padding-top:24px;padding-bottom:0"><h1 style="font-size:36px">Leyenda_</h1></div>
+    <div class="legend" id="legend"></div>
+  </main>
+  <footer class="foot"><div class="big">VIDAS_</div><small>Territorio · Proyectos experimentales — 2026</small></footer>
+  <script src="js/reticula.js"></script>
+  <script src="js/mapa.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/otras.js"></script>
+</body>
+</html>
