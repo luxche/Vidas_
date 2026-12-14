@@ -273,10 +273,10 @@ function drawBarras(ctx, o){
 }
 /* Qué tipo de barrera lleva qué trama. Cada modificador trae su tipo (m[6]). Para cambiar la asignación basta con mover la entrada. */
 const TEXS = {
-  "Legal": {nombre:"Legal", desc:"Leyes del territorio que prohíben o restringen la vida. Rayas cortas inclinadas 20°, en gris claro", draw: drawRayas, sw:"i"},
-  "Económica": {nombre:"Económica", desc:"Falta de recursos. Barras redondeadas en filas, en gris claro", draw: drawBarras, sw:"i"},
-  "Social": {nombre:"Social", desc:"Discriminación, falta de contactos, normas del entorno. Círculo con otro dentro; al juntarse, se unen", draw: drawAnillos},
-  "Física o de acceso": {nombre:"Física o de acceso", desc:"Discapacidad, entorno rural, distancia a los servicios. Cruces infladas giradas, en blanco", draw: drawCruces, sw:"i"}
+  "Legal": {nombre:"Legal", desc:"Leyes del territorio que prohíben o restringen la vida.", draw: drawRayas, sw:"i"},
+  "Económica": {nombre:"Económica", desc:"Falta de recursos.", draw: drawBarras, sw:"i"},
+  "Social": {nombre:"Social", desc:"Discriminación, falta de contactos, normas del entorno.", draw: drawAnillos},
+  "Física o de acceso": {nombre:"Física o de acceso", desc:"Discapacidad, entorno rural, distancia a los servicios.", draw: drawCruces, sw:"i"}
 };
 function overlays(ctx, map, N, S, x0, y0, x1, y1){
   for (const k of Object.keys(TEXS)){
